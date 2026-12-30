@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Employee Details</title>
+</head>
+<body>
+    <table>
+        <tr>
+            <th>Employee Name</th>
+            <th>Employee ID</th>
+            <th>Emlpoyee Role</th>
+        </tr>
+
+        {% for emp in employee %}
+        <tr>
+            <td>{{emp.emp_name}}</td>
+            <td>{{emp.emp_id}}</td>
+            <td>{{emp.emp_role}}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>

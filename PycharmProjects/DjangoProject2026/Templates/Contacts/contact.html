@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Management System</title>
+</head>
+<body>
+  <h1>Contact Management Sysem</h1>
+  <h2>Add New Contact</h2>
+  <form method="POST">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit">Save Contact</button>
+  </form>
+
+  <hr>
+  <h2>Contact Details</h2>
+  <table border="1" cellpadding="10"
+         <tr>
+             <th>ID</th>
+             <th>Name</th>
+             <th>Email</th>
+             <th>Address</th>
+             <th>Actions</th>
+         </tr>
+
+         {% for contact in contacts %}
+         <tr>
+             <td>{{ contact.id }}</td>
+             <td>{{ contact.name }}</td>
+             <td>{{ contact.email }}</td>
+             <td>{{ contact.address }}</td>
+             <td>
+                 <a href="{% url 'contact_update' contact.id %}">Edit</a>
+                 <a href="{% url 'contact_delete' contact.id %}">Delete</a>
+             </td>
+         </tr>
+         {% empty %}
+         <tr>
+             <td> colspan="5">No Contacts Found.</td>
+         </tr>
+
+         {% endfor %}
+
+  </table>
+
+</body>
+</html>
